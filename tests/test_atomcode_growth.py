@@ -233,3 +233,14 @@ class AtomCodeGrowthTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ClientIdentityTests(unittest.TestCase):
+    def test_status_uses_official_atomcode_user_agent(self):
+        def handler(method, url, kwargs):
+            return FakeResponse({"codingplan_free": {"plan_name": "CodingPlan Lite"}})
+
+        client = make_client(handler)
+        client.status()
+        method, url, kwargs = client.session.calls[0]
+        self.assertEqual("atomcode/5.3.1", kwargs["headers"]["User-Agent"])
+

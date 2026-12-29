@@ -1,5 +1,11 @@
 # 更新日志
 
+## v1.1.0（2026-12-29）
+
+- **任务中心补全**：在 CodingPlan 状态/领取之外，补齐 AtomGit 成长中心每日任务（签到、每日分享、查看推荐、Star 项目、更新项目、AtomCode 月度访问）与一键领取奖励、新手引导任务。
+- **对齐官方客户端**：CodingPlan / OAuth 请求 User-Agent 改为 `atomcode/5.3.1`（官方客户端格式与当前版本）。
+- **测试**：新增官方 User-Agent 回归用例，共 12 项单测通过。
+
 ## v1.0.3（2026-11-12）
 
 - `success` / `duplicate: true` 领取回执后重新 GET `status-v2`，确认 Max / Pro / Lite 档位和有效期后才报告成功。

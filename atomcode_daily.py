@@ -49,7 +49,8 @@ API_BASE = (
 REFRESH_PATH = "/oauth/refresh"
 STATUS_PATH = "/coding-plan/status-v2"
 CLAIM_PATH = "/coding-plan/claim-v2"
-USER_AGENT = "checkin-daily/1.0"
+# 官方 AtomCode 客户端所有上游端点（CodingPlan API / OAuth broker）都用 atomcode/<version>。
+USER_AGENT = "atomcode/5.3.1"
 TIERS = ("Max", "Pro", "Lite")
 REFRESH_WINDOW_SEC = 3600
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

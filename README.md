@@ -6,7 +6,7 @@
 
 **探测 AtomCode 当前 CodingPlan，并在没有有效套餐时按 Max → Pro → Lite 级联领取，最后回读套餐档位与有效期。**
 
-> 当前版本：**v1.0.3**（2026-11-12） · 核心能力：套餐状态查询、免费 CodingPlan 领取、凭据续期、服务端回读
+> 当前版本：**v1.1.0**（2026-12-29） · 最新更新：AtomGit 成长中心每日任务补全 + 官方客户端 User-Agent 对齐 `atomcode/5.3.1`
 
 [简体中文](README.md) · [English](docs/README.en.md) · [繁體中文](docs/README.zh-Hant.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Português (BR)](docs/README.pt-BR.md)
 
@@ -40,7 +40,7 @@
 
 | 维度 | 说明 |
 | :--- | :--- |
-| **做什么** | 读取 AtomCode CodingPlan 状态；没有有效套餐时依次尝试 Max、Pro、Lite。 |
+| **做什么** | 读取 AtomCode CodingPlan 状态；没有有效套餐时依次尝试 Max、Pro、Lite；顺带完成 AtomGit 成长中心每日任务。 |
 | **输入** | `ATOMCODE_TOKENS` 多账号，或 `ATOMCODE_TOKEN` / `ATOMCODE_REFRESH_TOKEN` 单账号。 |
 | **输出** | 套餐档位、到期时间、剩余天数、额度窗口、领取回执和最终回读结论。 |
 | **部署** | Windows、Linux、青龙面板、GitHub Actions。 |
@@ -54,11 +54,13 @@
 
 AtomCode 的免费权益是 **CodingPlan 套餐授权**，不是每天增加的积分。脚本先读取当前套餐；如果已有有效套餐，直接输出状态并停止。没有套餐或套餐已过期时，才按 `Max → Pro → Lite` 提交领取，命中即停。
 
-脚本同时处理三件事：
+脚本同时处理这些事：
 
 - 解析 `expires_at`、`remaining_days` 和额度窗口，避免把过期套餐当成有效。
 - 在 access token 失效时使用 refresh token 续期，并原子保存轮换后的凭据。
 - 领取回执出现 `success` 或 `duplicate` 后重新读取 `status-v2`，只有档位和有效期都确认才报告成功。
+- 任务中心：AtomGit 成长中心每日任务（签到、每日分享、查看推荐、Star 项目、更新项目、AtomCode 月度访问）与一键领取奖励，领取前跳过已完成项。
+- 上游请求使用官方客户端 `User-Agent: atomcode/<version>`（当前 `5.3.1`）。
 
 ---
 
@@ -293,7 +295,7 @@ AtomCode-Daily/
 <a id="release"></a>
 ## 📦 版本与发布
 
-- 当前版本：`v1.0.3`，核心变更是领取后重读 `status-v2` 并校验套餐档位与有效期。
+- 当前版本：`v1.1.0`，核心变更是 AtomGit 成长中心每日任务补全与官方客户端 User-Agent 对齐。
 - 历史版本保留在 [Releases](https://github.com/L0NE-6/AtomCode-Daily/releases)，不覆盖、不合并。
 - 青龙或 Actions 需要固定版本时，请下载对应 Release 资产；跟随最新行为使用 `main`。
 - 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
